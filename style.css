@@ -1,0 +1,283 @@
+:root {
+    --uz-primary: #0099B5;
+    --uz-gradient: linear-gradient(135deg, #0099B5 0%, #05668D 100%);
+    --tr-primary: #E30A17;
+    --tr-gradient: linear-gradient(135deg, #E30A17 0%, #A6000A 100%);
+
+    --bg-color: #F8FAFC;
+    --card-bg: #FFFFFF;
+    --text-main: #0F172A;
+    --text-muted: #64748B;
+    --border-color: #E2E8F0;
+    --shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.05);
+    
+    --active-primary: var(--uz-primary);
+    --active-gradient: var(--uz-gradient);
+}
+
+body.dark-mode {
+    --bg-color: #0F172A;
+    --card-bg: #1E293B;
+    --text-main: #F8FAFC;
+    --text-muted: #94A3B8;
+    --border-color: #334155;
+    --shadow: 0 10px 30px -5px rgba(0, 0, 0, 0.3);
+}
+
+body.tr-theme {
+    --active-primary: var(--tr-primary);
+    --active-gradient: var(--tr-gradient);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
+body { background-color: var(--bg-color); color: var(--text-main); transition: all 0.4s ease; overflow-x: hidden; position: relative; min-height: 100vh; }
+
+.state-emblem-bg {
+    position: fixed;
+    right: -5%;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 600px;
+    height: 600px;
+    background-image: url('https://upload.wikimedia.org/wikipedia/commons/7/77/Emblem_of_Uzbekistan.svg');
+    background-size: contain;
+    background-position: center;
+    background-repeat: no-repeat;
+    opacity: 0.05;
+    pointer-events: none;
+    z-index: 0;
+    transition: background-image 0.4s ease, opacity 0.4s;
+}
+
+/* Siz kiritgan Turkiya gerbi havolasi */
+body.tr-theme .state-emblem-bg {
+    background-image: url('https://upload.wikimedia.org/wikipedia/commons/a/a4/Emblem_of_Turkey.svg');
+}
+body.dark-mode .state-emblem-bg { opacity: 0.03; filter: brightness(0.8); }
+
+header { display: grid; grid-template-columns: auto 1fr auto; align-items: center; padding: 12px 5%; background-color: var(--card-bg); border-bottom: 1px solid var(--border-color); position: sticky; top: 0; z-index: 100; box-shadow: 0 2px 10px rgba(0,0,0,0.02); }
+
+.logo { display: flex; align-items: center; gap: 12px; cursor: pointer; }
+.main-logo-img { width: 32px; height: 32px; object-fit: cover; border-radius: 6px; }
+.logo-text { font-size: 1.3rem; font-weight: 700; color: var(--text-main); letter-spacing: -0.5px; }
+
+.header-nav { display: flex; justify-content: center; gap: 30px; }
+.nav-item { text-decoration: none; color: var(--text-muted); font-weight: 500; font-size: 0.95rem; transition: color 0.2s; position: relative; padding: 5px 0; }
+.nav-item:hover, .nav-item.active { color: var(--active-primary); }
+.nav-item.active::after { content: ''; position: absolute; bottom: -2px; left: 0; width: 100%; height: 2px; background-color: var(--active-primary); border-radius: 2px; }
+
+.controls { display: flex; align-items: center; gap: 12px; z-index: 10; }
+.controls button { background: var(--bg-color); color: var(--text-main); border: 1px solid var(--border-color); padding: 8px 14px; border-radius: 20px; font-weight: 600; cursor: pointer; transition: all 0.2s; }
+.controls button:hover { border-color: var(--active-primary); color: var(--active-primary); }
+.register-btn { background: var(--active-gradient) !important; color: white !important; border: none !important; padding: 8px 18px !important; box-shadow: 0 4px 10px rgba(0,0,0,0.05); }
+
+.hero { position: relative; padding: 70px 5%; background: var(--card-bg); border-bottom: 1px solid var(--border-color); display: flex; align-items: center; justify-content: center; z-index: 2; }
+.hero-container { max-width: 1200px; width: 100%; display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 60px; align-items: center; }
+.hero-text-side h1 { font-size: 3.2rem; font-weight: 800; letter-spacing: -1px; margin-bottom: 20px; line-height: 1.15; background: var(--active-gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+.hero-text-side p { font-size: 1.15rem; color: var(--text-muted); margin-bottom: 30px; line-height: 1.6; max-width: 620px; }
+.cta-btn.primary { background: var(--active-gradient); color: white; border: none; padding: 14px 28px; border-radius: 30px; font-size: 0.95rem; font-weight: 600; cursor: pointer; box-shadow: 0 8px 15px rgba(0,0,0,0.05); transition: all 0.3s; }
+.cta-btn.primary:hover { transform: translateY(-2px); }
+
+.hero-image-side { display: flex; justify-content: center; align-items: center; }
+.book-frame { border-radius: 8px; padding: 0; background: transparent; box-shadow: 0 20px 40px rgba(0,0,0,0.15); border: none; transform: rotate(2deg); transition: transform 0.4s; display: inline-block; }
+.book-frame:hover { transform: rotate(0deg) scale(1.02); }
+#book-cover-img { width: 100%; max-width: 260px; height: auto; object-fit: contain; border-radius: 8px; display: block; background-color: #fff; }
+
+.categories { display: flex; justify-content: center; gap: 12px; padding: 35px 20px; z-index: 2; position: relative; }
+.categories button { background: var(--card-bg); color: var(--text-muted); border: 1px solid var(--border-color); padding: 10px 24px; border-radius: 30px; font-size: 0.95rem; font-weight: 500; cursor: pointer; transition: all 0.3s; }
+.categories button.active { background: var(--active-primary); color: white; border-color: var(--active-primary); }
+
+.quotes-container { max-width: 850px; margin: 0 auto; padding: 0 20px 60px 20px; display: grid; gap: 24px; position: relative; z-index: 2; }
+.quote-card { background: var(--card-bg); border-radius: 16px; overflow: hidden; box-shadow: var(--shadow); border: 1px solid var(--border-color); position: relative; transition: transform 0.3s; }
+.quote-card:hover { transform: translateY(-3px); }
+.card-banner-img { height: 180px; background-size: cover; background-position: center; border-bottom: 1px solid var(--border-color); }
+.quote-content { padding: 25px; }
+.uz-text { font-size: 1.3rem; font-weight: 700; border-left: 4px solid var(--active-primary); padding-left: 15px; margin-bottom: 8px; color: var(--text-main); }
+.tr-text { font-size: 1.15rem; font-style: italic; color: var(--text-muted); margin-bottom: 15px; padding-left: 19px; }
+.commentary { background: var(--bg-color); padding: 12px 15px; border-radius: 8px; font-size: 0.95rem; border: 1px dashed var(--border-color); margin-bottom: 20px; }
+.actions { display: flex; gap: 20px; border-top: 1px solid var(--border-color); padding-top: 15px; }
+.action-btn { background: none; border: none; display: flex; align-items: center; gap: 6px; font-weight: 600; color: var(--text-muted); cursor: pointer; }
+.action-btn:hover { color: var(--active-primary); }
+
+/* Yashirin Admin Tugmalari - MUAMMO 6 YECHIMI */
+.admin-controls { display: none !important; position: absolute; top: 15px; right: 15px; gap: 8px; }
+.admin-controls.active { display: flex !important; }
+.admin-controls button { padding: 5px 12px; font-size: 0.8rem; border: none; border-radius: 4px; color: white; cursor: pointer; font-weight: 600;}
+.edit-btn { background: #F59E0B; } .delete-btn { background: #EF4444; }
+
+/* Modal Paddinglari Kengaytirildi - MUAMMO 3 YECHIMI */
+.modal { position: fixed; inset: 0; z-index: 999; display: flex; align-items: center; justify-content: center; opacity: 0; pointer-events: none; transition: opacity 0.3s ease; }
+.modal.active { opacity: 1; pointer-events: auto; }
+.modal-backdrop { position: absolute; inset: 0; background: rgba(0,0,0,0.4); backdrop-filter: blur(4px); }
+.modal-content { position: relative; background: var(--card-bg); width: 90%; max-width: 450px; border-radius: 16px; padding: 45px 40px; text-align: center; box-shadow: 0 25px 50px -12px rgba(0,0,0,0.3); border: 1px solid var(--border-color); z-index: 10; }
+.close-btn { position: absolute; top: 15px; right: 20px; background: none; border: none; font-size: 1.5rem; color: var(--text-muted); cursor: pointer; }
+.modal-header h2 { margin-bottom: 12px; font-size: 1.6rem; color: var(--text-main);}
+.modal-header p { margin-bottom: 25px; line-height: 1.5; font-size: 0.95rem; color: var(--text-muted);}
+.auth-btn { width: 100%; padding: 14px; border: none; border-radius: 8px; font-size: 1.05rem; font-weight: 600; color: white; cursor: pointer; margin-bottom: 15px; transition: filter 0.2s; }
+.auth-btn:hover { filter: brightness(1.1); }
+.telegram { background: #229ED9; } .google { background: #DB4437; }
+.anonymous-option { margin-top: 20px; font-size: 0.9rem; } .anonymous-option a { color: var(--text-muted); text-decoration: underline; }
+
+footer { text-align: center; padding: 35px 20px; background: var(--card-bg); border-top: 1px solid var(--border-color); color: var(--text-muted); position: relative; z-index: 2; }
+.footer-contacts { margin: 12px 0; font-size: 0.95rem; font-weight: 500; }
+.tg-link { display: inline-block; margin-top: 12px; color: var(--active-primary); text-decoration: none; font-weight: 600; }
+/* =========================================
+   INLINE QIDIRUV QATORI
+   ========================================= */
+.search-section {
+    max-width: 850px;
+    margin: 0 auto 30px auto;
+    padding: 0 20px;
+    position: relative;
+    z-index: 2;
+}
+
+.search-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.search-icon {
+    position: absolute;
+    left: 20px;
+    font-size: 1.2rem;
+    opacity: 0.5;
+}
+
+.inline-search-input {
+    width: 100%;
+    padding: 16px 20px 16px 50px;
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    background: var(--card-bg);
+    color: var(--text-main);
+    font-size: 1.05rem;
+    outline: none;
+    box-shadow: var(--shadow);
+    transition: all 0.3s ease;
+}
+
+.inline-search-input:focus {
+    border-color: var(--active-primary);
+    box-shadow: 0 0 0 4px rgba(0, 153, 181, 0.15);
+}
+
+body.tr-theme .inline-search-input:focus {
+    box-shadow: 0 0 0 4px rgba(227, 10, 23, 0.15);
+}
+
+/* =========================================
+   RESPONSIV DIZAYN (Mobil va Planshetlar)
+   ========================================= */
+
+/* Planshetlar va o'rtacha ekranlar uchun (900px gacha) */
+@media (max-width: 900px) {
+    .hero-container {
+        grid-template-columns: 1fr; /* 2 ustunni 1 ustunga aylantiramiz */
+        text-align: center;
+        gap: 40px;
+    }
+    .hero-text-side p {
+        margin: 0 auto 30px auto; /* Textni markazga to'g'rilash */
+    }
+    .hero-buttons {
+        justify-content: center;
+        display: flex;
+    }
+    .book-frame {
+        transform: rotate(0); /* Kichik ekranda kitob qiya turmasin, tekis tursin */
+    }
+    .state-emblem-bg {
+        width: 400px;
+        height: 400px;
+        right: -10%;
+    }
+}
+
+/* Kichik ekranlar va Mobil telefonlar uchun (768px gacha) */
+@media (max-width: 768px) {
+    header {
+        display: flex;
+        flex-wrap: wrap; /* Elementlar sig'masa pastga tushishiga ruxsat beramiz */
+        justify-content: space-between;
+        padding: 15px;
+        gap: 15px;
+    }
+    
+    /* Navigatsiya menyusini headerning pastiga, to'liq eniga joylaymiz */
+    .header-nav {
+        order: 3; 
+        width: 100%;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 15px;
+        margin-top: 5px;
+    }
+    
+    .controls {
+        gap: 8px;
+    }
+    
+    /* Tugmalarni mobilga moslab kichraytiramiz */
+    .controls button {
+        padding: 6px 10px;
+        font-size: 0.85rem;
+    }
+    .register-btn {
+        padding: 6px 12px !important;
+    }
+    
+    .hero {
+        padding: 40px 5%;
+    }
+    .hero-text-side h1 {
+        font-size: 2.2rem; /* Sarlavhani kichraytiramiz */
+    }
+    
+    /* Kategoriyalar ekranga sig'ishi uchun qatorga bo'lamiz */
+    .categories {
+        flex-wrap: wrap;
+        padding: 25px 15px;
+    }
+    .categories button {
+        font-size: 0.85rem;
+        padding: 8px 16px;
+    }
+    
+    .modal-content {
+        padding: 30px 20px;
+        width: 95%;
+    }
+}
+
+/* Juda kichik ekranlar uchun (480px gacha) */
+@media (max-width: 480px) {
+    /* Joyni tejash uchun eng kichik ekranda logotip yonidagi yozuvni yashiramiz, faqat rasm qoladi */
+    .logo-text {
+        display: none; 
+    }
+    
+    .hero-text-side h1 {
+        font-size: 1.8rem;
+    }
+    .hero-text-side p {
+        font-size: 0.95rem;
+    }
+    
+    .quote-content {
+        padding: 20px 15px;
+    }
+    .uz-text {
+        font-size: 1.15rem;
+    }
+    .tr-text {
+        font-size: 1rem;
+    }
+    
+    /* Harakatlar (Like/Izoh) qismini sig'dirish */
+    .actions {
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+}

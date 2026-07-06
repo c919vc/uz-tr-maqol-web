@@ -1,68 +1,144 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="uz">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>UZ-TR Maqollar</title>
-    <link rel="icon" type="image/png" href="./images/uppr-hdr-logo.png">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css">
-</head>
-<body class="uz-theme light-mode">
-
+    <link rel="icon" type="image/png" href="./images/uppr-hdr-logo.png" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body class="uz-theme light-mode">
     <div class="state-emblem-bg" id="stateEmblem"></div>
 
     <header>
-        <div class="logo" onclick="window.location.reload()">
-            <img src="./images/header-logo.jpg" alt="Logo" class="main-logo-img">
-            <span class="logo-text" id="logo-text">UZ-TR Maqollar</span>
-        </div>
+      <div class="logo" onclick="window.location.reload()">
+        <img src="./images/header-logo.jpg" alt="Logo" class="main-logo-img" />
+        <span class="logo-text" id="logo-text">UZ-TR Maqollar</span>
+      </div>
 
-        <nav class="header-nav">
-            <a href="#" class="nav-item active" id="nav-read" onclick="scrollToRead(this)">O'qish</a>
-            <a href="#search-section" class="nav-item" id="nav-search" onclick="activateNav(this); document.getElementById('searchInput').focus()">Qidirish</a>
-            <a href="#" class="nav-item" id="nav-comments" onclick="showFutureAlert()">Izohlar</a>
-            <a href="https://t.me/TarjimaMaqolBot" id="nav-bot" target="_blank" class="nav-item">Telegram Bot</a>
-            <a href="#footer-section" class="nav-item" id="nav-contact" onclick="scrollToContact(this)">Aloqa</a>
-        </nav>
+      <nav class="header-nav">
+        <a
+          href="#"
+          class="nav-item active"
+          id="nav-read"
+          onclick="scrollToRead(this)"
+          >O'qish</a
+        >
+        <a
+          href="#search-section"
+          class="nav-item"
+          id="nav-search"
+          onclick="
+            activateNav(this);
+            document.getElementById('searchInput').focus();
+          "
+          >Qidirish</a
+        >
+        <a
+          href="#"
+          class="nav-item"
+          id="nav-comments"
+          onclick="showFutureAlert()"
+          >Izohlar</a
+        >
+        <a
+          href="https://t.me/TarjimaMaqolBot"
+          id="nav-bot"
+          target="_blank"
+          class="nav-item"
+          >Telegram Bot</a
+        >
+        <a
+          href="#footer-section"
+          class="nav-item"
+          id="nav-contact"
+          onclick="scrollToContact(this)"
+          >Aloqa</a
+        >
+      </nav>
 
-        <div class="controls">
-            <button id="lang-toggle" onclick="toggleLanguage()">🇹🇷 TR</button>
-            <button id="theme-toggle" onclick="toggleTheme()">🌙</button>
-            <button class="register-btn" id="auth-btn-main" onclick="showFutureAlert()">Kirish / Ro'yxatdan o'tish</button>
-        </div>
+      <div class="controls">
+        <button id="lang-toggle" onclick="toggleLanguage()">🇹🇷 TR</button>
+        <button id="theme-toggle" onclick="toggleTheme()">🌙</button>
+        <button
+          class="register-btn"
+          id="auth-btn-main"
+          onclick="showFutureAlert()"
+        >
+          Kirish / Ro'yxatdan o'tish
+        </button>
+      </div>
     </header>
 
     <section class="hero">
-        <div class="hero-container">
-            <div class="hero-text-side">
-                <h1 id="hero-title">O'zbek va Turk Maqollarining Tasnifi</h1>
-                <p id="hero-desc">Oynisa Xojiyeva tomonidan tuzilgan lug'at asosida shakllantirilgan, ikki qardosh xalqning asriy bir xil, o'xshash va o'ziga xos maqollari jamlanmasi.</p>
-                <div class="hero-buttons">
-                    <button class="cta-btn primary" id="hero-btn" onclick="document.querySelector('.categories').scrollIntoView({behavior: 'smooth'})">Mutolaani boshlash</button>
-                </div>
-            </div>
-            <div class="hero-image-side">
-                <div class="book-frame">
-                    <img src="./images/kitob-muqovasi.jpg" alt="Kitob Muqovasi" id="book-cover-img" onerror="this.src='https://images.unsplash.com/photo-1544947950-fa07a98d237f?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80'">
-                </div>
-            </div>
+      <div class="hero-container">
+        <div class="hero-text-side">
+          <h1 id="hero-title">O'zbek va Turk Maqollarining Tasnifi</h1>
+          <p id="hero-desc">
+            Oynisa Xojiyeva tomonidan tuzilgan lug'at asosida shakllantirilgan,
+            ikki qardosh xalqning asriy bir xil, o'xshash va o'ziga xos
+            maqollari jamlanmasi.
+          </p>
+          <div class="hero-buttons">
+            <button
+              class="cta-btn primary"
+              id="hero-btn"
+              onclick="
+                document
+                  .querySelector('.categories')
+                  .scrollIntoView({ behavior: 'smooth' })
+              "
+            >
+              Mutolaani boshlash
+            </button>
+          </div>
         </div>
+        <div class="hero-image-side">
+          <div class="book-frame">
+            <img
+              src="./images/kitob-muqovasi.jpg"
+              alt="Kitob Muqovasi"
+              id="book-cover-img"
+              onerror="
+                this.src =
+                  'https://images.unsplash.com/photo-1544947950-fa07a98d237f?ixlib=rb-1.2.1&auto=format&fit=crop&w=600&q=80'
+              "
+            />
+          </div>
+        </div>
+      </div>
     </section>
 
     <nav class="categories">
-        <button class="cat-btn active" onclick="filterCategory('top', this)">🔥 Top Maqollar</button>
-        <button class="cat-btn" onclick="filterCategory('bir_xil', this)">🔄 Bir xil</button>
-        <button class="cat-btn" onclick="filterCategory('oxshash', this)">✨ O'xshash</button>
-        <button class="cat-btn" onclick="filterCategory('oziga_xos', this)">🎯 O'ziga xos</button>
+      <button class="cat-btn active" onclick="filterCategory('top', this)">
+        🔥 Top Maqollar
+      </button>
+      <button class="cat-btn" onclick="filterCategory('bir_xil', this)">
+        🔄 Bir xil
+      </button>
+      <button class="cat-btn" onclick="filterCategory('oxshash', this)">
+        ✨ O'xshash
+      </button>
+      <button class="cat-btn" onclick="filterCategory('oziga_xos', this)">
+        🎯 O'ziga xos
+      </button>
     </nav>
 
     <div class="search-section" id="search-section">
-        <div class="search-wrapper">
-            <span class="search-icon">🔍</span>
-            <input type="text" id="searchInput" oninput="handleSearch()" placeholder="Maqol yoki so'z kiriting..." class="inline-search-input">
-        </div>
+      <div class="search-wrapper">
+        <span class="search-icon">🔍</span>
+        <input
+          type="text"
+          id="searchInput"
+          oninput="handleSearch()"
+          placeholder="Maqol yoki so'z kiriting..."
+          class="inline-search-input"
+        />
+      </div>
     </div>
 
     <main class="quotes-container" id="quotesContainer"></main>
@@ -70,14 +146,21 @@
     <!-- Footer -->
     <footer id="footer-section">
         <div class="footer-content">
-            <p id="footer-text">© 2026 UZ-TR Maqollar. Tuzuvchi va tarjimon: Oynisa Xojiyeva (2025).</p>
+            <p id="footer-copyright">© 2026 UZ-TR Maqollar. Tuzuvchi va tarjimon: Oynisa Xojiyeva (2025).</p>
+        
+            <p class="uni-line">
+                <span id="footer-uni-text">Alisher Navoiy nomidagi Toshkent davlat o'zbek tili va adabiyoti universiteti:</span> 
+                <a href="https://tsuull.uz/" class="uni-link" target="_blank" rel="noopener noreferrer">tsuull.uz</a>
+            </p>
+
             <div class="footer-contacts">
                 <span id="footer-contact">Qo'shimcha taklif va savollar uchun | Tel: +998 99 115 25 55</span>
             </div>
-            <a href="https://t.me/TarjimaMaqolBot" class="tg-link" id="footer-tg" target="_blank">Telegram Bot orqali kuzating</a>
+        
+            <a href="https://t.me/TarjimaMaqolBot" class="tg-link" id="footer-tg" target="_blank" rel="noopener noreferrer">Telegram Bot orqali kuzating</a>
         </div>
     </footer>
 
     <script src="script.js"></script>
-</body>
+  </body>
 </html>

@@ -199,9 +199,7 @@ function showFutureAlert() {
 // 5. NAVBAR BOSHQARUVI (O'qish, Aloqa va silliq scroll)
 // =========================================
 function activateNav(element) {
-    // Barcha menyulardan active ni olib tashlaymiz
     document.querySelectorAll('.header-nav .nav-item').forEach(el => el.classList.remove('active'));
-    // Faqat bosilganiga qo'shamiz
     if(element) element.classList.add('active');
 }
 
@@ -239,7 +237,7 @@ function toggleLanguage() {
         if(document.getElementById("nav-read")) document.getElementById("nav-read").innerText = "Oku";
         if(document.getElementById("nav-search")) document.getElementById("nav-search").innerText = "Ara";
         if(document.getElementById("nav-comments")) document.getElementById("nav-comments").innerText = "Yorumlar";
-        if(document.getElementById("nav-contact")) document.getElementById("nav-contact").innerText = "İletişim"; // Aloqa turkchasi
+        if(document.getElementById("nav-contact")) document.getElementById("nav-contact").innerText = "İletişim";
         if(document.getElementById("auth-btn-main")) document.getElementById("auth-btn-main").innerText = "Giriş / Kayıt ol";
         
         if(document.getElementById("hero-title")) document.getElementById("hero-title").innerText = "Özbek ve Türk Atasözleri Sınıflandırması";
@@ -249,7 +247,8 @@ function toggleLanguage() {
         const searchInput = document.getElementById("searchInput");
         if(searchInput) searchInput.placeholder = "Atasözü veya kelime girin...";
 
-        if(document.getElementById("footer-text")) document.getElementById("footer-text").innerText = "© 2026 UZ-TR Atasözleri. Derleyen ve çeviren: Oynisa Xojiyeva (2025).";
+        if(document.getElementById("footer-copyright")) document.getElementById("footer-copyright").innerText = "© 2026 UZ-TR Atasözleri. Derleyen ve çeviren: Oynisa Xojiyeva (2025).";
+        if(document.getElementById("footer-uni-text")) document.getElementById("footer-uni-text").innerText = "Ali Şir Nevai Taşkent Devlet Özbek Dili ve Edebiyatı Üniversitesi:";
         if(document.getElementById("footer-contact")) document.getElementById("footer-contact").innerText = "Ek öneri ve sorularınız için | Tel: +998 99 115 25 55";
         if(document.getElementById("footer-tg")) document.getElementById("footer-tg").innerText = "Telegram Bot üzerinden takip edin";
 
@@ -272,7 +271,8 @@ function toggleLanguage() {
         const searchInput = document.getElementById("searchInput");
         if(searchInput) searchInput.placeholder = "Maqol yoki so'z kiriting...";
 
-        if(document.getElementById("footer-text")) document.getElementById("footer-text").innerText = "© 2026 UZ-TR Maqollar. Tuzuvchi va tarjimon: Oynisa Xojiyeva (2025).";
+        if(document.getElementById("footer-copyright")) document.getElementById("footer-copyright").innerText = "© 2026 UZ-TR Maqollar. Tuzuvchi va tarjimon: Oynisa Xojiyeva (2025).";
+        if(document.getElementById("footer-uni-text")) document.getElementById("footer-uni-text").innerText = "Alisher Navoiy nomidagi Toshkent davlat o'zbek tili va adabiyoti universiteti:";
         if(document.getElementById("footer-contact")) document.getElementById("footer-contact").innerText = "Qo'shimcha taklif va savollar uchun | Tel: +998 99 115 25 55";
         if(document.getElementById("footer-tg")) document.getElementById("footer-tg").innerText = "Telegram Bot orqali kuzating";
 
